@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+  <title>Muse Account Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <strong>Muse Desk</strong>
+          <span>Account manager</span>
+        </div>
+      </div>
+
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="accountSearch" type="search" placeholder="Search accounts">
+      </label>
+
+      <div class="sidebar-heading">
+        <span>Accounts</span>
+        <button id="addAccountBtn" class="icon-button" title="Add account">＋</button>
+      </div>
+      <div id="accountList" class="account-list"></div>
+
+      <nav class="sidebar-nav">
+        <button data-panel="skills">✦ Skill library</button>
+        <button data-panel="proxies">⇄ Proxy pool</button>
+        <button data-panel="settings">⚙ Settings & backup</button>
+      </nav>
+      <p class="sidebar-note">Each account has its own persistent Chromium session partition. Closing the window keeps the app in the Windows tray.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="toggleSidebarBtn" class="icon-button" title="Hide/show sidebar (Ctrl+B)">☰</button>
+        <div id="tabs" class="tabs"></div>
+        <div class="top-actions">
+          <button id="splitBtn" class="button ghost" title="Show two accounts side by side">Split</button>
+          <button id="separateBtn" class="button ghost" title="Open active account in its own window">Own window</button>
+          <button id="reloadBtn" class="icon-button" title="Reload active account">↻</button>
+        </div>
+      </header>
+
+      <section id="emptyState" class="empty-state">
+        <div class="empty-card">
+          <div class="empty-mark">M</div>
+          <h1>Many Muse accounts, one desk.</h1>
+          <p>Add an account, choose its network route, confirm the outgoing IP, country, and timezone, then sign in inside its isolated session.</p>
+          <div class="empty-actions">
+            <button id="emptyAddAccountBtn" class="button primary">Add account</button>
+            <button id="emptyProxyBtn" class="button">Add proxy</button>
+            <button id="emptySkillsBtn" class="button">Open skill library</button>
+          </div>
+          <ul>
+            <li>Tabs or side-by-side split view</li>
+            <li>Direct, proxy-pool, or SSH/VPS tunnel routing per account</li>
+            <li>Encrypted backup, tray mode, notifications, and autostart</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="panel" class="panel hidden" aria-live="polite">
+        <div class="panel-header">
+          <div>
+            <h2 id="panelTitle">Panel</h2>
+            <p id="panelSubtitle"></p>
+          </div>
+          <button id="closePanelBtn" class="button">Back to Muse</button>
+        </div>
+        <div id="panelBody" class="panel-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button id="modalCloseBtn" class="icon-button" title="Close">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
